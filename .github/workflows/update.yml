@@ -19,9 +19,10 @@ jobs:
       - name: Compute SHA256 from release binaries
         id: sha
         run: |
+          set -o pipefail
           VERSION="${{ inputs.version }}"
-          VIMCODE_SHA=$(curl -sL "https://github.com/JDonaghy/vimcode/releases/download/v${VERSION}/vimcode-macos-native-arm64.tar.gz" | sha256sum | cut -d' ' -f1)
-          VCD_SHA=$(curl -sL "https://github.com/JDonaghy/vimcode/releases/download/v${VERSION}/vcd-macos-arm64.tar.gz" | sha256sum | cut -d' ' -f1)
+          VIMCODE_SHA=$(curl -fsSL "https://github.com/JDonaghy/vimcode/releases/download/v${VERSION}/vimcode-macos-native-arm64.tar.gz" | sha256sum | cut -d' ' -f1)
+          VCD_SHA=$(curl -fsSL "https://github.com/JDonaghy/vimcode/releases/download/v${VERSION}/vcd-macos-arm64.tar.gz" | sha256sum | cut -d' ' -f1)
           echo "vimcode_sha=$VIMCODE_SHA" >> "$GITHUB_OUTPUT"
           echo "vcd_sha=$VCD_SHA" >> "$GITHUB_OUTPUT"
           echo "Computed vimcode SHA256: $VIMCODE_SHA"
@@ -29,14 +30,14 @@ jobs:
 
       - name: Update formulas
         run: |
+          set -o pipefail
           VERSION="${{ inputs.version }}"
           VIMCODE_SHA="${{ steps.sha.outputs.vimcode_sha }}"
           VCD_SHA="${{ steps.sha.outputs.vcd_sha }}"
 
-          # vimcode formula
-          sed -i "s|url \".*\"|url \"https://github.com/JDonaghy/vimcode/releases/download/v${VERSION}/vimcode-macos-native-arm64.tar.gz\"|" Formula/vimcode.rb
-          sed -i "s|version \".*\"|version \"${VERSION}\"|" Formula/vimcode.rb
-          sed -i "s|sha256 \".*\"|sha256 \"${VIMCODE_SHA}\"|" Formula/vimcode.rb
+          # vimcode cask (url interpolates #{version})
+          sed -i "s|^  version \".*\"|  version \"${VERSION}\"|" Casks/vimcode.rb
+          sed -i "s|^  sha256 \".*\"|  sha256 \"${VIMCODE_SHA}\"|" Casks/vimcode.rb
 
           # vcd formula
           sed -i "s|url \".*\"|url \"https://github.com/JDonaghy/vimcode/releases/download/v${VERSION}/vcd-macos-arm64.tar.gz\"|" Formula/vcd.rb
@@ -47,6 +48,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Formula/
-          git commit -m "Update formulas to v${{ inputs.version }}"
+          git add Formula/ Casks/
+          git commit -m "Update vimcode cask and vcd formula to v${{ inputs.version }}"
           git push
