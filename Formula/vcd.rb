@@ -1,9 +1,9 @@
 class Vcd < Formula
   desc "Vim-like TUI code editor with tree-sitter and LSP support"
   homepage "https://github.com/JDonaghy/vimcode"
-  url "https://github.com/JDonaghy/vimcode/releases/download/v0.16.1/vcd-macos-arm64.tar.gz"
-  version "0.16.1"
-  sha256 "3c1ffb4a072a1c2395e9b18eb2b5e067b77ee2fcac8838acbe06522a64ce13b5"
+  url "https://github.com/JDonaghy/vimcode/releases/download/v0.17.0/vcd-macos-arm64.tar.gz"
+  version "0.17.0"
+  sha256 "aab9a0011f4f0af2eb6b9448405f4d20e803784354d0b943ad9a90e8a0559214"
   license "MIT"
 
   def install

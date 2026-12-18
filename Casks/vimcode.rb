@@ -1,6 +1,6 @@
 cask "vimcode" do
-  version "0.16.1"
-  sha256 "1a40baccd1e24b60db75a323ec6181f38679f4b0924dfb94a6e0c7f733f824d4"
+  version "0.17.0"
+  sha256 "d904e5e391fa32150c2b854a7847e0d5b5fdd64544cdc981f0636c919afbd095"
 
   url "https://github.com/JDonaghy/vimcode/releases/download/v#{version}/vimcode-macos-native-arm64.tar.gz"
   name "VimCode"
